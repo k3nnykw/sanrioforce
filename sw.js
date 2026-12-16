@@ -1,5 +1,5 @@
 // SANRIOFORCE Offline Service Worker (iPad PWA Airplane-Mode Ready!)
-const CACHE_NAME = 'sanrioforce-offline-v4';
+const CACHE_NAME = 'sanrioforce-offline-v5';
 
 const PRECACHE_URLS = [
   './',
@@ -77,10 +77,10 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Navigation requests: network-first with instant offline cache fallback
+  // Navigation requests: network-first with HTTP revalidation (`cache: 'no-cache'`) so GitHub Pages updates immediately!
   if (req.mode === 'navigate') {
     event.respondWith(
-      fetch(req)
+      fetch(req, { cache: 'no-cache' })
         .then((res) => {
           const copy = res.clone();
           caches.open(CACHE_NAME).then((c) => c.put(req, copy));
