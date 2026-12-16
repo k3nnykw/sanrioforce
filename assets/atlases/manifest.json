@@ -1,0 +1,19 @@
+{
+  "heroes": [
+    "hello_kitty",
+    "my_melody",
+    "kuromi",
+    "cinnamoroll",
+    "pompompurin",
+    "keroppi",
+    "badtz_maru",
+    "pochacco",
+    "tuxedosam",
+    "little_twin_stars",
+    "chococat",
+    "gudetama"
+  ],
+  "heroFrameSize": 32,
+  "heroFramesPerRow": 8,
+  "tileSize": 16
+}
