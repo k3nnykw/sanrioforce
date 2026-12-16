@@ -1,5 +1,5 @@
 // SANRIOFORCE Offline Service Worker (iPad PWA Airplane-Mode Ready!)
-const CACHE_NAME = 'sanrioforce-offline-v9';
+const CACHE_NAME = 'sanrioforce-offline-v10';
 
 const PRECACHE_URLS = [
   './',

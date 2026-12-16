@@ -604,7 +604,9 @@
     body.remote-pad-mode #stage-wrap {
       display: none;
     }
-    body.remote-pad-mode #touch-mode-toggle {
+    body.remote-pad-mode #touch-mode-toggle,
+    body.remote-pad-mode #btn-pause,
+    body.remote-guest-mode #btn-pause {
       display: none !important;
     }
     body.remote-pad-mode #touch-stick-zone {
@@ -627,7 +629,7 @@
       opacity: 0.96;
     }
   </style>
-  <script type="module" crossorigin src="./assets/index-CeUR8Oc_.js"></script>
+  <script type="module" crossorigin src="./assets/index-B4aJXKRe.js"></script>
 </head>
 <body>
   <div id="stage-wrap">
@@ -670,7 +672,12 @@
       <div id="coop-status-line">OFFLINE (SOLO / LOCAL)</div>
       <div id="coop-error-line"></div>
 
-      <div class="coop-section">
+      <div id="coop-guest-active" class="coop-section" style="display: none;">
+        <div id="coop-guest-status" class="coop-label" style="text-align: center; color: #b9ff88;">CONNECTED AS P2</div>
+        <button id="coop-leave-btn" class="coop-btn coop-btn-dark" type="button">LEAVE ROOM</button>
+      </div>
+
+      <div id="coop-host-section" class="coop-section">
         <div class="coop-label">1. HOST ON iPAD OR iPHONE</div>
         <button id="coop-host-btn" class="coop-btn coop-btn-pink" type="button">HOST CO-OP ROOM</button>
         <div id="coop-host-active" style="display: none; flex-direction: column; gap: 8px;">
