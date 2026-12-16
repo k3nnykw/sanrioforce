@@ -380,8 +380,254 @@
         right: 68px;
       }
     }
+
+    /* ================= Cross-Device Co-op Pill, 2-Tap Modal & Full-Screen iPhone Controller ================= */
+    #coop-trigger-btn {
+      position: fixed;
+      top: max(10px, env(safe-area-inset-top));
+      left: max(10px, env(safe-area-inset-left));
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #ff6fb0 0%, #d92677 100%);
+      border: 2px solid #ffd84d;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 35;
+      cursor: pointer;
+    }
+    #coop-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 8, 32, 0.86);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: max(14px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+      z-index: 60;
+    }
+    #coop-modal.open {
+      display: flex;
+    }
+    .coop-card {
+      width: min(440px, 94vw);
+      max-height: 92dvh;
+      overflow-y: auto;
+      background: #27123a;
+      border: 3px solid #ff8ac6;
+      border-radius: 16px;
+      padding: 16px;
+      color: #fff6fc;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .coop-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .coop-title {
+      font-size: 15px;
+      font-weight: 900;
+      color: #ffd84d;
+    }
+    .coop-close {
+      background: #472063;
+      border: 2px solid #ff8ac6;
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-family: inherit;
+      font-weight: 900;
+      font-size: 12px;
+    }
+    .coop-section {
+      background: #1b0c29;
+      border: 2px solid rgba(255, 182, 224, 0.35);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .coop-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: #ffd6ec;
+      letter-spacing: 0.4px;
+    }
+    .coop-btn {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 2px solid #2b1433;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+    }
+    .coop-btn-pink { background: linear-gradient(180deg, #ff74b5 0%, #e02875 100%); }
+    .coop-btn-blue { background: linear-gradient(180deg, #62cfff 0%, #2484d6 100%); }
+    .coop-btn-gold { background: linear-gradient(180deg, #ffe26a 0%, #e89b1c 100%); color: #2b1433; }
+    .coop-btn-dark { background: #3f2057; color: #ffd6ec; border-color: #ff8ac6; }
+    .coop-code-big {
+      text-align: center;
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: 6px;
+      color: #ffd84d;
+      background: #12071d;
+      border: 2px dashed #ffd84d;
+      border-radius: 10px;
+      padding: 8px 6px;
+    }
+    #coop-join-input {
+      width: 100%;
+      text-align: center;
+      font-family: inherit;
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 8px;
+      text-transform: uppercase;
+      padding: 8px;
+      border-radius: 10px;
+      border: 2px solid #7cd8ff;
+      background: #12071d;
+      color: #ffffff;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    .coop-row {
+      display: flex;
+      gap: 8px;
+    }
+    #coop-status-line {
+      font-size: 11px;
+      font-weight: 800;
+      color: #9be7ff;
+      text-align: center;
+    }
+    #coop-error-line {
+      font-size: 11px;
+      font-weight: 800;
+      color: #ff7a9e;
+      text-align: center;
+      display: none;
+    }
+    #coop-guest-list {
+      font-size: 11px;
+      font-weight: 800;
+      color: #b9ff88;
+      text-align: center;
+    }
+
+    /* Full-Screen Wireless iPhone Controller Faceplate (#remote-pad-ui) */
+    #remote-pad-ui {
+      position: fixed;
+      inset: 0;
+      z-index: 15;
+      background: radial-gradient(circle at top, #351a4e 0%, #170a24 100%);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      padding: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+      color: #ffffff;
+    }
+    #remote-pad-ui.active {
+      display: flex;
+    }
+    .rpad-top {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(20, 8, 34, 0.85);
+      border: 2px solid #ff8ac6;
+      border-radius: 14px;
+      padding: 8px 12px;
+    }
+    #rpad-player-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 900;
+      color: #2b1433;
+      background: #38d988;
+      white-space: nowrap;
+    }
+    #rpad-hero-name {
+      font-size: 15px;
+      font-weight: 900;
+      color: #ffd84d;
+    }
+    #rpad-stats {
+      font-size: 12px;
+      font-weight: 800;
+      color: #ffd6ec;
+    }
+    #rpad-stage-label {
+      margin-top: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #9be7ff;
+      text-align: center;
+    }
+    .rpad-lobby-bar {
+      margin-top: 8px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      z-index: 26;
+    }
+    .rpad-mini-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 2px solid #ffd84d;
+      background: #3a1a56;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 900;
+    }
+    body.remote-pad-mode #stage-wrap {
+      display: none;
+    }
+    body.remote-pad-mode #touch-mode-toggle {
+      display: none !important;
+    }
+    body.remote-pad-mode #touch-stick-zone {
+      width: 152px;
+      height: 152px;
+      opacity: 0.96;
+      bottom: max(22px, env(safe-area-inset-bottom));
+      left: max(20px, env(safe-area-inset-left));
+    }
+    body.remote-pad-mode #touch-stick-knob {
+      width: 62px;
+      height: 62px;
+    }
+    body.remote-pad-mode #touch-action-cluster {
+      opacity: 1;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      right: max(18px, env(safe-area-inset-right));
+    }
+    body.remote-pad-mode .touch-btn {
+      opacity: 0.96;
+    }
   </style>
-  <script type="module" crossorigin src="./assets/index-BZ4gft11.js"></script>
+  <script type="module" crossorigin src="./assets/index-BmW4Rj_a.js"></script>
 </head>
 <body>
   <div id="stage-wrap">
@@ -410,6 +656,60 @@
   </div>
 
   <div id="rotate-hint">ROTATE FOR WIDESCREEN HANDHELD!</div>
+
+  <!-- 1-Tap Cross-Device Co-op Trigger Pill (iPhone <-> iPad <-> Mac) -->
+  <button id="coop-trigger-btn" type="button">CO-OP</button>
+
+  <!-- 2-Tap Cross-Device Co-op Room Modal -->
+  <div id="coop-modal" role="dialog" aria-modal="true" aria-label="Cross-Device Multiplayer">
+    <div class="coop-card">
+      <div class="coop-header">
+        <div class="coop-title">iPHONE / iPAD CO-OP (4 PLAYERS)</div>
+        <button id="coop-close-btn" class="coop-close" type="button">CLOSE</button>
+      </div>
+      <div id="coop-status-line">OFFLINE (SOLO / LOCAL)</div>
+      <div id="coop-error-line"></div>
+
+      <div class="coop-section">
+        <div class="coop-label">1. HOST ON iPAD OR iPHONE</div>
+        <button id="coop-host-btn" class="coop-btn coop-btn-pink" type="button">HOST CO-OP ROOM</button>
+        <div id="coop-host-active" style="display: none; flex-direction: column; gap: 8px;">
+          <div id="coop-room-code" class="coop-code-big">----</div>
+          <div id="coop-guest-list">P1 HOST READY — SHARE CODE TO JOIN!</div>
+          <button id="coop-copy-btn" class="coop-btn coop-btn-gold" type="button">SHARE / COPY INVITE LINK</button>
+          <div class="coop-row">
+            <button id="coop-lobby-btn" class="coop-btn coop-btn-blue" type="button">GO TO LOBBY</button>
+            <button id="coop-stop-btn" class="coop-btn coop-btn-dark" type="button">STOP HOST</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="coop-section">
+        <div class="coop-label">2. JOIN A ROOM (ENTER 4-LETTER CODE)</div>
+        <input id="coop-join-input" type="text" maxlength="4" placeholder="CODE" autocomplete="off" autocapitalize="characters" />
+        <button id="coop-join-mirror-btn" class="coop-btn coop-btn-blue" type="button">PLAY ON MY SCREEN (FULL GAME)</button>
+        <button id="coop-join-pad-btn" class="coop-btn coop-btn-pink" type="button">USE AS WIRELESS CONTROLLER</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Wireless iPhone Controller Faceplate (when joined in Controller mode) -->
+  <div id="remote-pad-ui" aria-hidden="true">
+    <div class="rpad-top">
+      <div>
+        <div id="rpad-player-badge">P2</div>
+        <div id="rpad-hero-name">MY MELODY</div>
+      </div>
+      <div id="rpad-stats">♥♥  ★★★  000000</div>
+      <button id="rpad-leave-btn" class="coop-close" type="button">LEAVE</button>
+    </div>
+    <div id="rpad-stage-label">CONNECTED TO HOST!</div>
+    <div class="rpad-lobby-bar">
+      <button id="rpad-hero-prev" class="rpad-mini-btn" type="button">&lt; HERO</button>
+      <button id="rpad-hero-next" class="rpad-mini-btn" type="button">HERO &gt;</button>
+      <button id="rpad-assist-btn" class="rpad-mini-btn" type="button">ASSIST: ARCADE</button>
+    </div>
+  </div>
 
 </body>
 </html>
