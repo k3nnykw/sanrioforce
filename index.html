@@ -76,6 +76,8 @@
       z-index: 20;
       display: none;
       touch-action: none;
+      contain: layout style;
+      transform: translateZ(0);
     }
     #touch-controls.active {
       display: block;
@@ -139,7 +141,6 @@
     .touch-btn.pressed {
       transform: scale(0.91);
       opacity: 1;
-      filter: brightness(1.18);
     }
     #btn-fire {
       width: 78px;
@@ -218,6 +219,19 @@
       justify-content: center;
       z-index: 25;
       touch-action: none;
+    }
+
+    /* ================= Mobile / iOS GPU Compositor Light-Weight Mode ================= */
+    @media (pointer: coarse) {
+      #canvas-stack {
+        box-shadow: 0 0 0 2px rgba(255, 182, 224, 0.28);
+        border-radius: 0;
+      }
+      #touch-stick-zone,
+      #touch-stick-knob,
+      .touch-btn {
+        box-shadow: none;
+      }
     }
 
     /* ================= iPhone 14 Pro Landscape Ergonomics (max-height: 460px) ================= */
@@ -368,7 +382,7 @@
       }
     }
   </style>
-  <script type="module" crossorigin src="./assets/index-qSKi8e0C.js"></script>
+  <script type="module" crossorigin src="./assets/index-B5626xGp.js"></script>
 </head>
 <body>
   <div id="stage-wrap">
